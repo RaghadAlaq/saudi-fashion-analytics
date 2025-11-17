@@ -1,5 +1,4 @@
-# saudi-fashion-analytics
-# Saudi Fashion Analytics – Synthetic Dataset Project
+# Saudi Fashion Analytics Project
 This repository contains a synthetic dataset designed to model daily fashion demand across 12 major Saudi cities.  
 It was fully generated using Python to simulate realistic relationships between weather, cultural events, and consumer behavior.
 ## 📁 Files in this Repository
@@ -26,3 +25,5 @@ This project demonstrates:
 - Preparing data for BI dashboards  
 ## 📈 Next Steps
 Visualization dashboards (Tableau / Power BI) will be added soon.
+# © 2025 Raghad Almutairi
+# Synthetic Fashion Data Generator for Saudi Cities
