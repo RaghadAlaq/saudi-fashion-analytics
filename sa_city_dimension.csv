@@ -1,0 +1,13 @@
+City,Region_Group,Climate_Profile,Demand_Factor,Country
+Riyadh,Central,Riyadh,1.3,Saudi Arabia
+Buraydah,Central,Riyadh,0.95,Saudi Arabia
+Ha'il,Central,Abha,0.9,Saudi Arabia
+Jeddah,Western,Jeddah,1.2,Saudi Arabia
+Mecca,Western,Riyadh,1.15,Saudi Arabia
+Medina,Western,Riyadh,1.05,Saudi Arabia
+Taif,Western,Abha,0.95,Saudi Arabia
+Dammam,Eastern,Dammam,1.05,Saudi Arabia
+Khobar,Eastern,Dammam,1.0,Saudi Arabia
+Dhahran,Eastern,Dammam,0.98,Saudi Arabia
+Abha,Southern,Abha,0.9,Saudi Arabia
+Jizan,Southern,Jeddah,0.85,Saudi Arabia
