@@ -1,12 +1,8 @@
 import pandas as pd
 import numpy as np
-# --------------------------------------
-# CONFIG – you can adjust if you want
-# --------------------------------------
 START_YEAR = 2022
 END_YEAR = 2025
-np.random.seed(42)  # reproducible
-# 12 Saudi cities (for Tableau maps)
+np.random.seed(42)  
 CITY_META = [
    {"City": "Riyadh",   "Region_Group": "Central",  "Climate_Profile": "Riyadh", "Demand_Factor": 1.30},
    {"City": "Buraydah", "Region_Group": "Central",  "Climate_Profile": "Riyadh", "Demand_Factor": 0.95},
@@ -20,8 +16,7 @@ CITY_META = [
    {"City": "Dhahran",  "Region_Group": "Eastern",  "Climate_Profile": "Dammam", "Demand_Factor": 0.98},
    {"City": "Abha",     "Region_Group": "Southern", "Climate_Profile": "Abha",   "Demand_Factor": 0.90},
    {"City": "Jizan",    "Region_Group": "Southern", "Climate_Profile": "Jeddah", "Demand_Factor": 0.85},
-]
-# Fashion categories (for more rows + better charts)
+])
 CATEGORIES = {
    "Light Summer Dress":    "Light",
    "Casual Abaya":          "Mixed",
@@ -30,9 +25,6 @@ CATEGORIES = {
    "Evening Dress":         "Heavy",
    "Modest Athleisure":     "Light",
 }
-# --------------------------------------
-# Helper functions
-# --------------------------------------
 def noisy(x, scale=0.15):
    return max(0, x * (1 + np.random.normal(0, scale)))
 def base_temp_and_sandstorms(climate_profile, month):
@@ -62,18 +54,14 @@ def humidity_for(climate_profile):
        return np.clip(50 + np.random.normal(0, 5), 35, 85)
    else:
        return np.clip(35 + np.random.normal(0, 5), 20, 70)
-# --------------------------------------
-# Build date range
-# --------------------------------------
+
 dates = pd.date_range(
    start=f"{START_YEAR}-01-01",
    end=f"{END_YEAR}-12-31",
    freq="D"
 )
 fact_rows = []
-# --------------------------------------
-# Main generation loop
-# --------------------------------------
+
 for current_date in dates:
    year = current_date.year
    month = current_date.month
@@ -178,9 +166,7 @@ for current_date in dates:
                "Revenue_SAR": round(revenue_sar, 1),
                "Avg_Price_SAR": round(avg_price, 1),
            })
-# --------------------------------------
-# Create DataFrames & save to CSV
-# --------------------------------------
+
 fact_df = pd.DataFrame(fact_rows)
 fact_path = "sa_fashion_fact.csv"
 fact_df.to_csv(fact_path, index=False)
